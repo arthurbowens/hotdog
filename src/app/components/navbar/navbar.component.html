@@ -1,0 +1,88 @@
+<nav class="bg-white/95 backdrop-blur-md shadow-xl fixed w-full top-0 z-50 border-b border-hotdog-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a routerLink="/" class="flex items-center group">
+          <div class="w-12 h-12 bg-gradient-to-br from-hotdog-primary to-hotdog-secondary rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg">
+            <span class="text-white font-bold text-2xl">🌭</span>
+          </div>
+          <div class="ml-3">
+            <span class="text-2xl font-black text-hotdog-dark">Hotdog</span>
+            <div class="text-xs text-hotdog-gray-500 font-medium">O Melhor da Cidade</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:block">
+        <div class="ml-10 flex items-center space-x-2">
+          <a routerLink="/" 
+             routerLinkActive="text-hotdog-primary bg-hotdog-accent/10" 
+             [routerLinkActiveOptions]="{exact: true}"
+             class="text-hotdog-gray-700 hover:text-hotdog-primary px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 hover:bg-hotdog-accent/10">
+            Início
+          </a>
+          <a routerLink="/cardapio" 
+             routerLinkActive="text-hotdog-primary bg-hotdog-accent/10"
+             class="text-hotdog-gray-700 hover:text-hotdog-primary px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 hover:bg-hotdog-accent/10">
+            Cardápio
+          </a>
+          <a routerLink="/contato" 
+             routerLinkActive="text-hotdog-primary bg-hotdog-accent/10"
+             class="text-hotdog-gray-700 hover:text-hotdog-primary px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 hover:bg-hotdog-accent/10">
+            Contato
+          </a>
+        </div>
+      </div>
+
+      <!-- Carrinho e Mobile menu button -->
+      <div class="flex items-center space-x-4">
+        <!-- Carrinho -->
+        <a routerLink="/carrinho" class="relative group p-3 text-hotdog-gray-700 hover:text-hotdog-primary transition-all duration-300 hover:bg-hotdog-accent/10 rounded-xl">
+          <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+          </svg>
+          <span *ngIf="quantidadeCarrinho$ | async as quantidade" 
+                class="absolute -top-1 -right-1 bg-gradient-to-r from-hotdog-primary to-hotdog-secondary text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold shadow-lg">
+            {{ quantidade }}
+          </span>
+        </a>
+
+        <!-- Mobile menu button -->
+        <button (click)="toggleMenu()" 
+                class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-hotdog-primary focus:outline-none focus:ring-2 focus:ring-inset focus:ring-hotdog-primary">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path *ngIf="!isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            <path *ngIf="isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div *ngIf="isMenuOpen" class="md:hidden">
+    <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+      <a routerLink="/" 
+         (click)="closeMenu()"
+         routerLinkActive="text-hotdog-primary" 
+         [routerLinkActiveOptions]="{exact: true}"
+         class="text-gray-700 hover:text-hotdog-primary block px-3 py-2 rounded-md text-base font-medium">
+        Início
+      </a>
+      <a routerLink="/cardapio" 
+         (click)="closeMenu()"
+         routerLinkActive="text-hotdog-primary"
+         class="text-gray-700 hover:text-hotdog-primary block px-3 py-2 rounded-md text-base font-medium">
+        Cardápio
+      </a>
+      <a routerLink="/contato" 
+         (click)="closeMenu()"
+         routerLinkActive="text-hotdog-primary"
+         class="text-gray-700 hover:text-hotdog-primary block px-3 py-2 rounded-md text-base font-medium">
+        Contato
+      </a>
+    </div>
+  </div>
+</nav>

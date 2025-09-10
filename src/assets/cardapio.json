@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "nome": "Hotdog Tradicional",
+    "descricao": "Pão macio, salsicha premium, batata palha crocante e molho especial da casa",
+    "preco": 12.00,
+    "imagem": "assets/img/hotdog1.jpg"
+  },
+  {
+    "id": 2,
+    "nome": "Hotdog Cheddar Bacon",
+    "descricao": "Pão artesanal, salsicha, cheddar cremoso derretido e bacon crocante",
+    "preco": 18.00,
+    "imagem": "assets/img/hotdog2.jpg"
+  },
+  {
+    "id": 3,
+    "nome": "Hotdog Completo",
+    "descricao": "Pão, salsicha, queijo, presunto, batata palha, tomate, alface e molhos",
+    "preco": 15.00,
+    "imagem": "assets/img/hotdog3.jpg"
+  },
+  {
+    "id": 4,
+    "nome": "Hotdog Picante",
+    "descricao": "Pão, salsicha, pimenta jalapeño, queijo cheddar e molho picante especial",
+    "preco": 16.00,
+    "imagem": "assets/img/hotdog4.jpg"
+  },
+  {
+    "id": 5,
+    "nome": "Hotdog Vegano",
+    "descricao": "Pão integral, salsicha de soja, queijo vegano, alface, tomate e molho especial",
+    "preco": 14.00,
+    "imagem": "assets/img/hotdog5.jpg"
+  },
+  {
+    "id": 6,
+    "nome": "Hotdog Duplo",
+    "descricao": "Pão grande, duas salsichas, queijo, bacon, batata palha e molhos especiais",
+    "preco": 22.00,
+    "imagem": "assets/img/hotdog6.jpg"
+  }
+]

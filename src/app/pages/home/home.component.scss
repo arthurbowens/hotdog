@@ -1,0 +1,23 @@
+// Estilos específicos da home se necessário
+.hero-section {
+  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+}
+
+// Animação para os cards de destaque
+.destaque-card {
+  transition: transform 0.3s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+// Animação para o botão CTA
+.cta-button {
+  transition: all 0.3s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+  }
+}

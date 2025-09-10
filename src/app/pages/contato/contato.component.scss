@@ -1,0 +1,23 @@
+// Estilos específicos do contato
+.contact-card {
+  transition: transform 0.3s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Estilo para o iframe do mapa
+iframe {
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+// Animação para os botões
+button {
+  transition: all 0.3s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-1px);
+  }
+}

@@ -1,0 +1,129 @@
+<!-- Header do Cardápio -->
+<section class="relative bg-gradient-to-br from-hotdog-dark via-hotdog-primary to-hotdog-secondary text-white py-24 overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 bg-black/20"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-hotdog-dark/90 to-hotdog-primary/90"></div>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="space-y-6">
+      <h1 class="text-5xl md:text-7xl font-black mb-6">
+        Nosso <span class="text-hotdog-accent">Cardápio</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+        Deliciosos hotdogs feitos com ingredientes frescos e muito amor. 
+        Escolha seu favorito!
+      </p>
+      
+      <!-- Decoração -->
+      <div class="flex justify-center space-x-4 mt-8">
+        <div class="w-3 h-3 bg-hotdog-accent rounded-full"></div>
+        <div class="w-3 h-3 bg-white/60 rounded-full"></div>
+        <div class="w-3 h-3 bg-hotdog-accent rounded-full"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lista de Produtos -->
+<section class="py-20 bg-gradient-to-b from-hotdog-light to-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Loading State -->
+    <div *ngIf="carregando" class="text-center py-20">
+      <div class="inline-block animate-spin rounded-full h-16 w-16 border-4 border-hotdog-primary border-t-transparent"></div>
+      <p class="mt-6 text-hotdog-gray-600 text-lg font-medium">Carregando cardápio...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="erro" class="text-center py-20">
+      <div class="text-hotdog-primary text-8xl mb-6">😞</div>
+      <h3 class="text-2xl font-bold text-hotdog-dark mb-4">Ops! Algo deu errado</h3>
+      <p class="text-hotdog-gray-600 mb-8 text-lg">Não foi possível carregar o cardápio</p>
+      <button (click)="carregarProdutos()" 
+              class="bg-gradient-to-r from-hotdog-primary to-hotdog-secondary text-white px-8 py-3 rounded-xl font-bold hover:from-hotdog-secondary hover:to-hotdog-accent transition-all duration-300 shadow-lg hover:scale-105">
+        Tentar Novamente
+      </button>
+    </div>
+
+    <!-- Produtos Grid -->
+    <div *ngIf="!carregando && !erro" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <app-produto-card *ngFor="let produto of produtos" [produto]="produto"></app-produto-card>
+    </div>
+
+              <!-- Empty State -->
+              <div *ngIf="!carregando && !erro && produtos.length === 0" class="text-center py-20">
+                <div class="text-hotdog-primary text-8xl mb-6">🌭</div>
+                <h3 class="text-2xl font-bold text-hotdog-dark mb-4">Cardápio em breve!</h3>
+                <p class="text-hotdog-gray-600 text-lg mb-8">Estamos preparando deliciosos hotdogs para você</p>
+                <a href="https://www.ifood.com.br/restaurantes" 
+                   target="_blank"
+                   class="inline-flex items-center gap-2 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-8 py-3 rounded-full font-bold transition-all duration-300 shadow-lg hover:scale-105">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  </svg>
+                  Peça pelo iFood
+                </a>
+              </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 bg-gradient-to-r from-hotdog-dark via-hotdog-primary to-hotdog-secondary text-white relative overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 bg-black/20"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-hotdog-dark/95 to-hotdog-primary/95"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="space-y-8">
+      <h2 class="text-4xl md:text-5xl font-black mb-6">
+        Pronto para <span class="text-hotdog-accent">fazer seu pedido</span>?
+      </h2>
+      <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+        Escolha a forma mais conveniente para você: WhatsApp ou iFood!
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+        <a routerLink="/carrinho"
+           class="group bg-hotdog-accent text-hotdog-dark px-12 py-5 rounded-full font-black text-xl hover:bg-white hover:scale-105 transition-all duration-300 shadow-2xl">
+          <span class="flex items-center gap-3">
+            <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"/>
+            </svg>
+            Ver Carrinho
+          </span>
+        </a>
+
+        <a href="https://www.ifood.com.br/restaurantes" 
+           target="_blank"
+           class="group bg-gradient-to-r from-red-500 to-red-600 text-white px-12 py-5 rounded-full font-black text-xl hover:from-red-600 hover:to-red-700 hover:scale-105 transition-all duration-300 shadow-2xl">
+          <span class="flex items-center gap-3">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            Peça pelo iFood
+          </span>
+        </a>
+      </div>
+
+      <div class="flex items-center justify-center gap-6 text-gray-300">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-hotdog-accent" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>Entrega Grátis</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-hotdog-accent" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>WhatsApp</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>iFood</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
