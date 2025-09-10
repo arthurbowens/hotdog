@@ -1,27 +1,103 @@
-# Hotdog
+# 🌭 Hotdog Site
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.6.
+Site institucional profissional para divulgação de produtos de hotdog, desenvolvido em Angular com Tailwind CSS.
 
-## Development server
+## 🚀 Funcionalidades
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Página Inicial**: Banner com frase de impacto e destaques
+- **Cardápio**: Lista de produtos com cards individuais
+- **Carrinho de Pedidos**: Sistema de carrinho integrado com WhatsApp
+- **Contato**: Informações de contato, endereço e horário de funcionamento
+- **Design Responsivo**: Otimizado para desktop e mobile
+- **Integração WhatsApp**: Pedidos diretos via WhatsApp
 
-## Code scaffolding
+## 🛠️ Tecnologias
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Angular 17
+- Tailwind CSS
+- TypeScript
+- RxJS
+- HTML5/CSS3
 
-## Build
+## 📦 Instalação
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1. Clone o repositório
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
 
-## Running unit tests
+3. Execute o projeto:
+   ```bash
+   npm start
+   ```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+4. Acesse `http://localhost:4200`
 
-## Running end-to-end tests
+## 🏗️ Build para Produção
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+npm run build
+```
 
-## Further help
+Os arquivos de produção serão gerados na pasta `dist/`.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## 📱 Deploy
+
+O projeto está configurado para deploy em:
+- **Netlify**: Faça upload da pasta `dist/`
+- **Vercel**: Conecte o repositório e configure o build
+- **GitHub Pages**: Use a pasta `dist/` como source
+
+## 🎨 Personalização
+
+### Cores
+As cores do tema estão definidas em `tailwind.config.js`:
+- Primary: #FF6B35 (Laranja)
+- Secondary: #F7931E (Laranja claro)
+- Dark: #8B4513 (Marrom)
+
+### Produtos
+Edite o arquivo `src/assets/cardapio.json` para modificar os produtos.
+
+### Contato
+Altere as informações de contato em `src/app/pages/contato/contato.component.ts`.
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── app/
+│   ├── components/          # Componentes reutilizáveis
+│   │   ├── navbar/         # Barra de navegação
+│   │   ├── footer/         # Rodapé
+│   │   └── produto-card/   # Card de produto
+│   ├── pages/              # Páginas principais
+│   │   ├── home/           # Página inicial
+│   │   ├── cardapio/       # Cardápio
+│   │   ├── contato/        # Contato
+│   │   └── carrinho/       # Carrinho
+│   ├── services/           # Serviços
+│   │   ├── carrinho.service.ts
+│   │   └── produto.service.ts
+│   └── models/             # Interfaces TypeScript
+├── assets/
+│   ├── cardapio.json       # Dados dos produtos
+│   └── img/                # Imagens
+└── styles.scss             # Estilos globais
+```
+
+## 🔧 Scripts Disponíveis
+
+- `npm start`: Executa o servidor de desenvolvimento
+- `npm run build`: Gera build de produção
+- `npm run watch`: Build em modo watch
+- `npm test`: Executa os testes
+
+## 📞 Suporte
+
+Para dúvidas ou sugestões, entre em contato através do WhatsApp ou email configurado no site.
+
+---
+
+Desenvolvido com ❤️ para sua tia e seu negócio de hotdog! 🌭# hotdog
